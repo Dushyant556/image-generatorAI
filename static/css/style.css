@@ -1,83 +1,92 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
 
 /* --- DESIGN SYSTEM & CSS VARIABLES --- */
+/* Theme: Emerald Teal × Electric Cyan × Amber Gold — by Dushyant Chauhan */
 :root {
-    /* Color Palette - HSL (Light Theme default) */
-    --hue: 250;
-    --primary-hue: 260;
-    
-    --bg-gradient: linear-gradient(135deg, hsl(var(--hue), 25%, 97%) 0%, hsl(var(--hue), 20%, 93%) 100%);
-    --bg-app: hsl(var(--hue), 25%, 96%);
-    --text-primary: hsl(var(--hue), 30%, 15%);
-    --text-secondary: hsl(var(--hue), 15%, 45%);
-    --text-tertiary: hsl(var(--hue), 10%, 65%);
-    
-    --primary: hsl(var(--primary-hue), 75%, 56%);
-    --primary-hover: hsl(var(--primary-hue), 80%, 48%);
-    --primary-glow: hsla(var(--primary-hue), 75%, 56%, 0.3);
-    
-    --secondary: hsl(325, 75%, 54%);
-    --secondary-hover: hsl(325, 80%, 46%);
-    
-    --success: hsl(145, 65%, 42%);
+    /* Color Palette - HSL (Light Theme) */
+    --hue: 175;          /* Teal-green base */
+    --primary-hue: 172;  /* Emerald-Cyan */
+
+    --bg-gradient: linear-gradient(135deg, hsl(185, 30%, 96%) 0%, hsl(165, 22%, 92%) 100%);
+    --bg-app: hsl(180, 25%, 95%);
+    --text-primary: hsl(190, 40%, 12%);
+    --text-secondary: hsl(180, 15%, 40%);
+    --text-tertiary: hsl(180, 10%, 60%);
+
+    /* Emerald-Cyan primary */
+    --primary: hsl(172, 72%, 38%);
+    --primary-hover: hsl(172, 80%, 30%);
+    --primary-glow: hsla(172, 72%, 38%, 0.28);
+
+    /* Amber-Gold secondary */
+    --secondary: hsl(38, 95%, 52%);
+    --secondary-hover: hsl(38, 95%, 42%);
+
+    --success: hsl(145, 65%, 38%);
     --danger: hsl(355, 75%, 52%);
-    
+
     /* Glassmorphism & Panel properties */
-    --panel-bg: hsla(var(--hue), 30%, 100%, 0.6);
-    --panel-border: hsla(var(--hue), 20%, 90%, 0.8);
-    --panel-shadow: 0 8px 32px 0 hsla(var(--hue), 30%, 20%, 0.04);
-    
-    --card-bg: hsl(var(--hue), 20%, 100%);
-    --card-border: hsl(var(--hue), 15%, 92%);
-    --card-shadow: 0 4px 20px hsla(var(--hue), 25%, 20%, 0.03);
-    --card-hover-shadow: 0 12px 28px hsla(var(--hue), 25%, 20%, 0.08);
-    
-    --input-bg: hsl(var(--hue), 20%, 98%);
-    --input-border: hsl(var(--hue), 15%, 90%);
-    
+    --panel-bg: hsla(180, 30%, 100%, 0.65);
+    --panel-border: hsla(175, 25%, 85%, 0.9);
+    --panel-shadow: 0 8px 32px 0 hsla(172, 40%, 20%, 0.06);
+
+    --card-bg: hsl(180, 20%, 100%);
+    --card-border: hsl(175, 18%, 90%);
+    --card-shadow: 0 4px 20px hsla(172, 30%, 20%, 0.04);
+    --card-hover-shadow: 0 12px 28px hsla(172, 30%, 20%, 0.1);
+
+    --input-bg: hsl(180, 20%, 98%);
+    --input-border: hsl(175, 15%, 88%);
+
     --border-radius-sm: 8px;
     --border-radius-md: 16px;
     --border-radius-lg: 24px;
     --border-radius-xl: 32px;
-    
+
     --font-heading: 'Outfit', sans-serif;
     --font-body: 'Plus Jakarta Sans', sans-serif;
-    
+
     --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    
+
     --sidebar-width: 320px;
 }
 
 /* --- DARK THEME OVERRIDES --- */
+/* Deep teal-black depths with electric-cyan & gold accents */
 .dark-theme {
-    --hue: 240;
-    --primary-hue: 265;
-    
-    --bg-gradient: linear-gradient(135deg, hsl(var(--hue), 22%, 6%) 0%, hsl(var(--hue), 25%, 10%) 100%);
-    --bg-app: hsl(var(--hue), 22%, 7%);
-    --text-primary: hsl(var(--hue), 15%, 95%);
-    --text-secondary: hsl(var(--hue), 10%, 72%);
-    --text-tertiary: hsl(var(--hue), 8%, 50%);
-    
-    --primary: hsl(var(--primary-hue), 80%, 65%);
-    --primary-hover: hsl(var(--primary-hue), 85%, 58%);
-    --primary-glow: hsla(var(--primary-hue), 80%, 65%, 0.45);
-    
-    --secondary: hsl(325, 80%, 62%);
-    --secondary-hover: hsl(325, 85%, 55%);
-    
-    --panel-bg: hsla(var(--hue), 25%, 12%, 0.55);
-    --panel-border: hsla(var(--hue), 15%, 20%, 0.5);
-    --panel-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
-    
-    --card-bg: hsl(var(--hue), 18%, 13%);
-    --card-border: hsl(var(--hue), 12%, 19%);
-    --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-    --card-hover-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    
-    --input-bg: hsl(var(--hue), 15%, 9%);
-    --input-border: hsl(var(--hue), 12%, 18%);
+    --hue: 200;
+    --primary-hue: 172;
+
+    --bg-gradient: linear-gradient(135deg, hsl(210, 28%, 5%) 0%, hsl(195, 30%, 9%) 50%, hsl(180, 22%, 7%) 100%);
+    --bg-app: hsl(210, 28%, 6%);
+    --text-primary: hsl(180, 20%, 94%);
+    --text-secondary: hsl(185, 12%, 68%);
+    --text-tertiary: hsl(185, 8%, 46%);
+
+    /* Electric Cyan-Emerald primary */
+    --primary: hsl(172, 85%, 52%);
+    --primary-hover: hsl(172, 90%, 45%);
+    --primary-glow: hsla(172, 85%, 52%, 0.38);
+
+    /* Warm Amber-Gold secondary */
+    --secondary: hsl(42, 100%, 58%);
+    --secondary-hover: hsl(42, 100%, 48%);
+
+    --success: hsl(145, 72%, 46%);
+    --danger: hsl(355, 78%, 58%);
+
+    --panel-bg: hsla(205, 30%, 10%, 0.60);
+    --panel-border: hsla(185, 20%, 20%, 0.55);
+    --panel-shadow: 0 8px 40px 0 rgba(0, 0, 0, 0.5);
+
+    --card-bg: hsl(205, 24%, 11%);
+    --card-border: hsl(195, 18%, 17%);
+    --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    --card-hover-shadow: 0 12px 36px rgba(0, 200, 180, 0.08);
+
+    --input-bg: hsl(210, 25%, 7%);
+    --input-border: hsl(200, 18%, 16%);
 }
 
 /* --- CORE RESET & STYLING --- */
@@ -181,9 +190,15 @@ button, input, select, textarea {
     font-weight: 800;
     font-size: 1.35rem;
     letter-spacing: -0.5px;
-    background: linear-gradient(135deg, var(--text-primary) 30%, var(--primary) 100%);
+    background: linear-gradient(90deg,
+        hsl(172, 85%, 52%) 0%,
+        hsl(185, 90%, 55%) 35%,
+        hsl(42, 100%, 58%) 65%,
+        hsl(172, 85%, 52%) 100%);
+    background-size: 200% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    animation: shimmer 4s linear infinite;
 }
 
 /* Theme Toggle Trigger */
@@ -375,7 +390,7 @@ button, input, select, textarea {
 }
 
 .panel-title span {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    background: linear-gradient(135deg, hsl(172, 85%, 52%) 0%, hsl(42, 100%, 58%) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -597,7 +612,11 @@ button, input, select, textarea {
 
 /* Generate Trigger Button */
 .generate-btn {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    background: linear-gradient(135deg,
+        hsl(172, 85%, 42%) 0%,
+        hsl(185, 90%, 48%) 45%,
+        hsl(42, 100%, 52%) 100%);
+    background-size: 200% auto;
     color: #fff;
     border: none;
     border-radius: var(--border-radius-md);
@@ -609,13 +628,14 @@ button, input, select, textarea {
     align-items: center;
     justify-content: center;
     gap: 12px;
-    box-shadow: 0 6px 20px var(--primary-glow);
+    box-shadow: 0 6px 20px hsla(172, 85%, 52%, 0.35);
     transition: var(--transition-smooth);
 }
 
 .generate-btn:hover {
+    background-position: right center;
     transform: translateY(-2px);
-    box-shadow: 0 10px 28px var(--primary-glow);
+    box-shadow: 0 10px 32px hsla(172, 85%, 52%, 0.5), 0 4px 12px hsla(42, 100%, 58%, 0.25);
 }
 
 .generate-btn:active {
@@ -885,8 +905,14 @@ button, input, select, textarea {
 }
 
 @keyframes pulseGlow {
-    0% { box-shadow: 0 4px 15px var(--primary-glow); }
-    100% { box-shadow: 0 4px 28px hsla(var(--primary-hue), 75%, 56%, 0.6); }
+    0%   { box-shadow: 0 4px 15px hsla(172, 85%, 52%, 0.35); }
+    50%  { box-shadow: 0 6px 30px hsla(42, 100%, 58%, 0.45); }
+    100% { box-shadow: 0 4px 22px hsla(172, 85%, 52%, 0.55); }
+}
+
+@keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position:  200% center; }
 }
 
 @keyframes pulseText {
